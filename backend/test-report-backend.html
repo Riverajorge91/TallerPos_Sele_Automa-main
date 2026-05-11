@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reporte Backend — API REST</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#1e3a5f,#0f172a);border-bottom:1px solid #334155;padding:2rem 2.5rem}
+.hdr h1{font-size:1.75rem;color:#f1f5f9;margin-bottom:.4rem}
+.hdr p{color:#94a3b8;font-size:.875rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;padding:1.5rem 2.5rem;background:#1e293b;border-bottom:1px solid #334155}
+.card{background:#0f172a;border-radius:10px;padding:1rem;text-align:center;border:1px solid #334155}
+.card .val{font-size:2.4rem;font-weight:700}
+.card .lbl{font-size:.75rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.25rem}
+.card.tot .val{color:#60a5fa}
+.card.pas .val{color:#4ade80}
+.card.fal .val{color:#f87171}
+.card.rat .val{color:#facc15}
+.bar{height:6px;background:#1e293b}
+.fill{height:100%;background:linear-gradient(90deg,#4ade80,#22d3ee)}
+.content{padding:2rem 2.5rem;max-width:1100px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.2rem;border-radius:20px;font-weight:700;margin-bottom:1.5rem}
+.badge.ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+.badge.ng{background:#2d0a0a;color:#f87171;border:1px solid #7f1d1d}
+.section{background:#1e293b;border-radius:12px;border:1px solid #334155;margin-bottom:1.5rem;overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:.75rem;padding:1rem 1.5rem;background:#0f172a;border-bottom:1px solid #334155}
+.sec-head h2{flex:1;font-size:.95rem;color:#60a5fa;font-weight:600}
+.pass-pill{font-size:.8rem;color:#4ade80;font-weight:700}
+.fail-pill{font-size:.8rem;color:#f87171;font-weight:700}
+.test{border-radius:8px;margin:.5rem;border:1px solid transparent;overflow:hidden}
+.test.pass{border-color:#166534;background:#052e16}
+.test.fail{border-color:#7f1d1d;background:#2d0a0a}
+.test.info{border-color:#1e3a5f;background:#0c1f35}
+.test-head{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem}
+.test-name{flex:1;font-size:.875rem}
+.ts{font-size:.75rem;color:#475569}
+.block{padding:.25rem 1rem .75rem;border-top:1px solid rgba(255,255,255,.05)}
+.pill{display:inline-block;padding:.15rem .55rem;border-radius:5px;font-size:.75rem;font-weight:700;margin-right:.5rem}
+.pill.req{background:#1e3a5f;color:#60a5fa}
+.pill.ok{background:#052e16;color:#4ade80}
+.pill.err{background:#2d0a0a;color:#f87171}
+.dur{font-size:.75rem;color:#facc15;background:#1a1200;padding:.1rem .4rem;border-radius:4px}
+pre{background:#060d1a;border:1px solid #1e293b;border-radius:6px;padding:.75rem;font-size:.75rem;color:#a5f3fc;margin-top:.5rem;overflow-x:auto;white-space:pre-wrap;max-height:200px;overflow-y:auto}
+code{background:#0f172a;padding:.15rem .4rem;border-radius:4px;font-size:.82rem;color:#c4b5fd}
+.msg{padding:.25rem 1rem .75rem;font-size:.8rem;color:#94a3b8}
+footer{text-align:center;padding:2rem;color:#475569;font-size:.8rem;border-top:1px solid #1e293b}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1>🧪 Reporte de Pruebas — Backend API REST</h1>
+  <p>Generado el 10/5/2026, 3:46:47 p. m. &nbsp;|&nbsp; Taller AA1 — Prueba y Calidad de Software</p>
+</div>
+<div class="summary">
+  <div class="card tot"><div class="val">18</div><div class="lbl">Total</div></div>
+  <div class="card pas"><div class="val">18</div><div class="lbl">Pasaron</div></div>
+  <div class="card fal"><div class="val">0</div><div class="lbl">Fallaron</div></div>
+  <div class="card rat"><div class="val">100%</div><div class="lbl">Éxito</div></div>
+</div>
+<div class="bar"><div class="fill" style="width:100%"></div></div>
+<div class="content">
+  <div style="text-align:center">
+    <span class="badge ok">
+      🎉 TODAS LAS PRUEBAS PASARON
+    </span>
+  </div>
+  
+      <div class="section">
+        <div class="sec-head">
+          <h2>1. Verificación del Servidor</h2>
+          <span class="pass-pill">1 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">GET / — Servidor activo</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">GET</span>
+          <code>/</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">40ms</span>
+          <pre>{
+  "message": "API de Usuarios funcionando correctamente ✅"
+}</pre>
+        </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <h2>2. Listar Usuarios</h2>
+          <span class="pass-pill">3 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">GET /api/usuarios — Lista completa</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">GET</span>
+          <code>/api/usuarios</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">2ms</span>
+          <pre>{
+  "success": true,
+  "total": 2
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">GET /api/usuarios/1 — Por ID existente</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">GET</span>
+          <code>/api/usuarios/1</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">2ms</span>
+          <pre>{
+  "success": true,
+  "data": {
+    "id": 1,
+    "nombre": "Ana García",
+    "email": "ana@correo.com",
+    "edad": 25
+  }
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">GET /api/usuarios/9999 — ID inexistente → 404</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">GET</span>
+          <code>/api/usuarios/9999</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill err">404</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "success": false,
+  "message": "Usuario con id 9999 no encontrado"
+}</pre>
+        </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <h2>3. Crear Usuarios</h2>
+          <span class="pass-pill">2 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST /api/usuarios — Datos válidos → 201</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Test Selenium",
+  "email": "selenium1778446007177@test.com",
+  "edad": 25
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill ok">201</span>
+          <span class="dur">24ms</span>
+          <pre>{
+  "success": true,
+  "message": "Usuario creado exitosamente",
+  "data": {
+    "id": 3,
+    "nombre": "Test Selenium",
+    "email": "selenium1778446007177@test.com",
+    "edad": 25
+  }
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Email duplicado → 409</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Otro",
+  "email": "ana@correo.com",
+  "edad": 30
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">409</span>
+          <span class="dur">2ms</span>
+          <pre>{
+  "success": false,
+  "message": "Ya existe un usuario con ese email"
+}</pre>
+        </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <h2>4. Validaciones de Entrada</h2>
+          <span class="pass-pill">6 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Nombre vacío → 400</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "",
+  "email": "test@test.com",
+  "edad": 20
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">400</span>
+          <span class="dur">0ms</span>
+          <pre>{
+  "success": false,
+  "message": "Los campos nombre, email y edad son obligatorios"
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Email inválido → 400</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Test",
+  "email": "no-es-email",
+  "edad": 20
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">400</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "success": false,
+  "message": "El email no tiene un formato válido"
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Email sin @ → 400</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Test",
+  "email": "sinemail.com",
+  "edad": 20
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">400</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "success": false,
+  "message": "El email no tiene un formato válido"
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Edad < 1 → 400</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Test",
+  "email": "test@test.com",
+  "edad": 0
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">400</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "success": false,
+  "message": "Los campos nombre, email y edad son obligatorios"
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Edad > 120 → 400</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Test",
+  "email": "test@test.com",
+  "edad": 150
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">400</span>
+          <span class="dur">2ms</span>
+          <pre>{
+  "success": false,
+  "message": "La edad debe ser un número entre 1 y 120"
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">POST — Campos faltantes → 400</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">POST</span>
+          <code>/api/usuarios</code>
+          <pre>{
+  "nombre": "Solo nombre"
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill err">400</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "success": false,
+  "message": "Los campos nombre, email y edad son obligatorios"
+}</pre>
+        </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <h2>5. Actualizar Usuarios</h2>
+          <span class="pass-pill">2 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">PUT /api/usuarios/1 — Datos válidos → 200</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">PUT</span>
+          <code>/api/usuarios/1</code>
+          <pre>{
+  "nombre": "Ana Garcia Actualizada",
+  "email": "ana@correo.com",
+  "edad": 28
+}</pre>
+        </div>
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">2ms</span>
+          <pre>{
+  "success": true,
+  "message": "Usuario actualizado exitosamente",
+  "data": {
+    "id": 1,
+    "nombre": "Ana Garcia Actualizada",
+    "email": "ana@correo.com",
+    "edad": 28
+  }
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">PUT /api/usuarios/9999 — ID inexistente → 404</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">PUT</span>
+          <code>/api/usuarios/9999</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill err">404</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "success": false,
+  "message": "Usuario con id 9999 no encontrado"
+}</pre>
+        </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <h2>6. Eliminar Usuarios</h2>
+          <span class="pass-pill">2 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">DELETE /api/usuarios/3 — Existente → 200</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">DELETE</span>
+          <code>/api/usuarios/3</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">0ms</span>
+          <pre>{
+  "success": true,
+  "message": "Usuario eliminado exitosamente",
+  "data": {
+    "id": 3,
+    "nombre": "Test Selenium",
+    "email": "selenium1778446007177@test.com",
+    "edad": 25
+  }
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">DELETE /api/usuarios/9999 — ID inexistente → 404</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill req">DELETE</span>
+          <code>/api/usuarios/9999</code>
+          
+        </div>
+        <div class="block">
+          <span class="pill err">404</span>
+          <span class="dur">0ms</span>
+          <pre>{
+  "success": false,
+  "message": "Usuario con id 9999 no encontrado"
+}</pre>
+        </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <h2>7. Integridad</h2>
+          <span class="pass-pill">2 ✅</span>
+          <span class="fail-pill">0 ❌</span>
+        </div>
+        
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">Estructura de usuario: id, nombre, email, edad</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "id": 1,
+  "nombre": "Ana Garcia Actualizada",
+  "email": "ana@correo.com",
+  "edad": 28
+}</pre>
+        </div>
+        </div>
+        <div class="test pass">
+          <div class="test-head">
+            <span>✅</span>
+            <span class="test-name">GET /api/usuarios retorna un Array</span>
+            <span class="ts">3:46:47 p. m.</span>
+          </div>
+          
+        <div class="block">
+          <span class="pill ok">200</span>
+          <span class="dur">1ms</span>
+          <pre>{
+  "esArray": true,
+  "longitud": 2
+}</pre>
+        </div>
+        </div>
+      </div>
+</div>
+<footer>TallerPos · Pruebas Automatizadas Backend · 2026</footer>
+</body>
+</html>
